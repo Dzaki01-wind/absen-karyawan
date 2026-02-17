@@ -113,15 +113,13 @@
                     </button>
                 </a>
 
-                <button
-                    class="flex-1 bg-gradient-to-r from-red-500 to-rose-600 text-white px-6 py-3 rounded-xl font-semibold hover:from-red-600 hover:to-rose-700 transition-all duration-300 hover:scale-105 hover:shadow-lg flex items-center justify-center space-x-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
-                        </path>
-                    </svg>
-                    <span>Absen Pulang</span>
-                </button>
+                <a href="{{ route('absen.pulang') }}" class="flex-1">
+                    <button
+                        class="w-full bg-gradient-to-r from-red-500 to-rose-600 text-white px-6 py-3 rounded-xl font-semibold hover:from-red-600 hover:to-rose-700 transition-all duration-300 hover:scale-105 hover:shadow-lg flex items-center justify-center space-x-2">
+                        <span>Absen Pulang</span>
+                    </button>
+                </a>
+
             </div>
 
             <!-- Statistik -->
@@ -171,36 +169,57 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-gray-800">
                         <thead class="bg-gray-100">
-                            <tr>
+                             <tr>
                                 <th class="px-6 py-3 text-left text-sm font-semibold uppercase">Tanggal</th>
                                 <th class="px-6 py-3 text-center text-sm font-semibold uppercase">Masuk</th>
                                 <th class="px-6 py-3 text-center text-sm font-semibold uppercase">Pulang</th>
                                 <th class="px-6 py-3 text-center text-sm font-semibold uppercase">Status</th>
+                                <th class="px-6 py-3 text-center text-sm font-semibold uppercase">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200">
                             @foreach($riwayat as $data)
                                 <tr class="hover:bg-blue-50 transition-colors">
-                                    <td class="px-6 py-4">{{ \Carbon\Carbon::parse($data->tanggal)->format('d M Y') }}</td>
-                                    <td class="px-6 py-4 text-center text-green-800">{{ $data->jam_masuk ?? '-' }}</td>
-                                    <td class="px-6 py-4 text-center text-blue-800">{{ $data->jam_keluar ?? '-' }}</td>
+                                     <td class="px-6 py-4">
+                                        {{ \Carbon\Carbon::parse($data->tanggal)->format('d M Y') }}
+                                     </td>
+
+                                    <td class="px-6 py-4 text-center text-green-800">
+                                        {{ $data->jam_masuk ?? '-' }}
+                                    </td>
+
+                                     <td class="px-6 py-4 text-center text-blue-800">
+                                         {{ $data->jam_keluar ?? '-' }}
+                                     </td>
+
                                     <td class="px-6 py-4 text-center">
                                         @if($data->status == 'hadir')
-                                            <span
-                                                class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-green-100 text-green-800">
-                                                Tepat Waktu
+                                         <span class="inline-flex px-3 py-1 rounded-full text-sm font-semibold bg-green-100 text-green-800">
+                                             Tepat Waktu
                                             </span>
-                                        @elseif($data->status == 'terlambat')
-                                            <span
-                                                class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-amber-100 text-amber-800">
-                                                Terlambat
-                                            </span>
-                                        @else
-                                            <span
-                                                class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-blue-100 text-blue-800">
-                                                {{ ucfirst($data->status) }}
-                                            </span>
-                                        @endif
+                                            @elseif($data->status == 'terlambat')
+                                    <span class="inline-flex px-3 py-1 rounded-full text-sm font-semibold bg-amber-100 text-amber-800">
+                                        Terlambat
+                                    </span>
+                                         @else
+                                    <span class="inline-flex px-3 py-1 rounded-full text-sm font-semibold bg-blue-100 text-blue-800">
+                                            {{ ucfirst($data->status) }}
+                                    </span>
+                                @endif
+                            </td>
+
+                    <!-- ✅ KOLOM HAPUS -->
+                    <td class="px-6 py-4 text-center">
+                        <form action="{{ route('absensi.destroy', $data->id) }}"
+                            method="POST"
+                                onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                                    @csrf
+                                        @method('DELETE')
+                                        <button type="submit"
+                                            class="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded-lg text-sm shadow transition">
+                                            Hapus
+                                        </button>
+                                     </form>
                                     </td>
                                 </tr>
                             @endforeach

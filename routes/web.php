@@ -33,5 +33,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/absen-pulang', function () {
         return view('Page-Absen.AbsenPulang');
     })->name('absen.pulang');
-    Route::post('/absen-pulang', [AbsenController::class, 'storePulang'])->name('absen.pulang.store');
+
+    Route::post('/absen-pulang', [AbsensiController::class, 'pulangStore'])
+        ->name('absen.pulang.store');
+        
+     Route::delete('/absensi/{id}', [AbsensiController::class, 'destroy'])
+        ->name('absensi.destroy');
+
 });

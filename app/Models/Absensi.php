@@ -8,7 +8,7 @@ class Absensi extends Model
 {
     protected $table = 'absensi';
     protected $fillable = [
-        'user_id',    
+        'user_id',
         'nama',
         'tanggal',
         'jam_masuk',
